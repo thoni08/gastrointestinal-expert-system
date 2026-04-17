@@ -12,11 +12,11 @@ public class WeightedEngine {
         double muntah = percent(data.lethargic, data.noAppetite, data.nauseaAndVomiting);
         double sakitPerut = percent(data.lethargic, data.stomachPain);
         double darahRendah = percent(data.lethargic, data.lowBloodPressure, data.dizzy);
-        double koma = percent(data.fainted, data.highTemperature);
-        double demam = percent(data.lethargic, data.noAppetite, data.highTemperature);
-        double septicaemia = percent(data.highTemperature, data.wounds);
+        double koma = percent(data.lowBloodPressure, data.fainted);
+        double demam = percent(data.lethargic, data.noAppetite, data.dizzy, data.highTemperature);
+        double septicaemia = percent(data.lethargic, data.lowBloodPressure, data.highTemperature, data.wounds);
         double lumpuh = percent(data.lethargic, data.cannotMoveLimb);
-        double mencretBerdarah = percent(data.bloodyStool, data.lethargic, data.noAppetite);
+        double mencretBerdarah = percent(data.frequentDefecation, data.wateryStool, data.bloodyStool, data.lethargic, data.noAppetite);
         double makanDaging = percent(data.ateSomething, data.ateMeat);
         double makanJamur = percent(data.ateSomething, data.ateMushroom);
         double makanMakananKaleng = percent(data.ateSomething, data.ateCannedFood);
@@ -58,20 +58,32 @@ public class WeightedEngine {
 
         if (bestScore < THRESHOLD) {
             return String.format(
-                    "Tidak ada diagnosis yang melewati ambang batas %.0f%%. Skor tertinggi: %s (%.2f%%)\nKondisi intermediate terdampak (berbobot): %s",
+                    "Tidak ada diagnosis yang melewati ambang batas %.0f%%. Skor tertinggi: %s (%.2f%%)\nPerbandingan diagnosis akhir (berbobot): %s\nKondisi intermediate terdampak (berbobot): %s",
                     THRESHOLD,
                     bestDiagnosis,
                     bestScore,
+                    buildFinalDiagnosisList(scores),
                     buildAffectedIntermediateList(intermediateScores)
             );
         }
 
         return String.format(
-                "Berdasarkan bobot gejala, kemungkinan tertinggi adalah %s (%.2f%%)\nKondisi intermediate terdampak (berbobot): %s",
+                "Berdasarkan bobot gejala, kemungkinan tertinggi adalah %s (%.2f%%)\nPerbandingan diagnosis akhir (berbobot): %s\nKondisi intermediate terdampak (berbobot): %s",
                 bestDiagnosis,
                 bestScore,
+                buildFinalDiagnosisList(scores),
                 buildAffectedIntermediateList(intermediateScores)
         );
+    }
+
+    private String buildFinalDiagnosisList(Map<String, Double> scores) {
+        StringBuilder builder = new StringBuilder();
+        for (Map.Entry<String, Double> entry : scores.entrySet()) {
+            builder.append("\n- ")
+                    .append(entry.getKey())
+                    .append(String.format(" (%.2f%%)", entry.getValue()));
+        }
+        return builder.toString();
     }
 
     private String buildAffectedIntermediateList(Map<String, Double> intermediateScores) {

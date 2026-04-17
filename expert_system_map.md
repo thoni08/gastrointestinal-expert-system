@@ -29,15 +29,15 @@ These are the logical bridges in the system. They evaluate to "True" based on th
 * **23. Darah rendah (Low Blood Pressure)**
     * Rule: IF Lesu dan tidak bergairah (4) AND Tekanan darah rendah (8) AND Pusing (9)
 * **24. Koma (Coma)**
-    * Rule: IF Pingsan (10) AND Suhu badan tinggi (11)
+    * Rule: IF Tekanan darah rendah (8) AND Pingsan (10)
 * **25. Demam (Fever)**
-    * Rule: IF Lesu dan tidak bergairah (4) AND Tidak selera makan (5) AND Suhu badan tinggi (11)
+    * Rule: IF Lesu dan tidak bergairah (4) AND Tidak selera makan (5) AND Pusing (9) AND Suhu badan tinggi (11)
 * **26. Septicaemia**
-    * Rule: IF Suhu badan tinggi (11) AND Luka di bagian tertentu (12)
+    * Rule: IF Lesu dan tidak bergairah (4) AND Tekanan darah rendah (8) AND Suhu badan tinggi (11) AND Luka di bagian tertentu (12)
 * **27. Lumpuh (Paralyzed)**
     * Rule: IF Lesu dan tidak bergairah (4) AND Tidak dapat menggerakkan anggota badan (13)
 * **28. Mencret berdarah (Bloody Diarrhea)**
-    * Rule: IF Berak berdarah (3) AND Lesu dan tidak bergairah (4) AND Tidak selera makan (5)
+    * Rule: IF Buang air besar (1) AND Berak encer (2) AND Berak berdarah (3) AND Lesu dan tidak bergairah (4) AND Tidak selera makan (5)
 * **29. Makan daging (Ate Meat)**
     * Rule: IF Memakan sesuatu (14) AND Memakan daging (15)
 * **30. Makan jamur (Ate Mushroom)**
